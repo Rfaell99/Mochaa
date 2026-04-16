@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Naii! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #ffeef2;
+            font-family: 'Quicksand', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden;
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #ffeef2;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 100; transition: 0.8s;
+        }
+
+        #overlay h2 { color: #ff4d6d; margin-bottom: 20px; }
+
+        .container {
+            text-align: center; background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px; width: 90%;
+            position: relative; z-index: 1;
+            opacity: 0; transform: scale(0.9); transition: 1s;
+        }
+
+        .photo-container {
+            width: 100%; height: 300px; position: relative;
+            border-radius: 15px; overflow: hidden; margin-bottom: 20px;
+            border: 5px solid #ff4d6d;
+        }
+
+        .photo-container img {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; top: 0; left: 0;
+            opacity: 0; transition: opacity 1.5s ease-in-out;
+        }
+
+        .photo-container img.active { opacity: 1; }
+
+        h1 { color: #ff4d6d; font-size: 1.6rem; margin-bottom: 5px; font-weight: 700; }
+
+        .age-badge {
+            display: inline-block; background: #ff4d6d; color: white;
+            padding: 5px 15px; border-radius: 50px; font-weight: bold; margin-bottom: 15px;
+        }
+
+        #wish-text { color: #555; line-height: 1.6; font-style: italic; min-height: 100px; }
+
+        .heart {
+            position: fixed; top: -10px; color: #ff4d6d; font-size: 20px;
+            z-index: 0; animation: fall linear forwards;
+        }
+
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+        .btn {
+            background: #ff4d6d; color: white; border: none;
+            padding: 12px 25px; border-radius: 25px; cursor: pointer;
+            transition: 0.3s; text-decoration: none; font-weight: bold;
+        }
+
+        .btn:hover { background: #c9184a; transform: scale(1.05); }
+        .btn-wa { background: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h2>haii haii, ada pesan buat Naii nihh ❤️</h2>
+        <button class="btn" onclick="mulai()">Buka Pesan ✨</button>
+    </div>
+
+    <audio id="musik" src="lagu.mp3.mp3" loop></audio>
+
+    <div class="container" id="main-content">
+        <div class="photo-container">
+            <img src="Img/foto1.jpg.jpeg" class="active" id="img1">
+            <img src="Img/foto2.jpg.jpeg" id="img2">
+        </div>
+        
+        <div class="age-badge">🎂 16th Birthday 🎂</div>
+        <h1>Happy Birthday, Naii! ❤️</h1>
+        <p id="wish-text"></p>
+        
+        <div class="btn-group">
+            <button class="btn" onclick="changeWish()">✨ Lihat Pesan Lain ✨</button>
+            <a href="https://wa.me/6282135810925" class="btn btn-wa" target="_blank">ELL</a>
+        </div>
+    </div>
+
+    <script>
+        const wishes = [
+            "Selamat ulang tahun ke 16, Mochaa!!",
+            "Teruslah melangkah, karena aku selalu disisi mu",
+            "Di usia 16 ini, semua mimpi kamu satu per satu jadi nyata",
+            "kamu selalu sehat, panjang umur, dan selalu bahagia adalah doa ku selama ini",
+            "I love you more than words can say. Happy birthday, Naii!"
+        ];
+        
+        let wishIndex = 0;
+        let isTyping = false;
+
+        function mulai() {
+            const audio = document.getElementById('musik');
+            
+            // --- ATUR DETIK LAGU DI SINI ---
+            // Ganti angka 20 sesuai detik lirik "Terima kasih..." dimulai
+            audio.currentTime = 20; 
+            // -------------------------------
+            
+            audio.play();
+
+            document.getElementById('overlay').style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = "none";
+                const content = document.getElementById('main-content');
+                content.style.opacity = "1";
+                content.style.transform = "scale(1)";
+                typeWriter(wishes[0]);
+            }, 800);
+        }
+
+        function typeWriter(text, i = 0) {
+            if (i < text.length) {
+                document.getElementById("wish-text").innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 50);
+            } else {
+                isTyping = false;
+            }
+        }
+
+        function changeWish() {
+            if (isTyping) return;
+            isTyping = true;
+            document.getElementById("wish-text").innerHTML = "";
+            wishIndex = (wishIndex + 1) % wishes.length;
+            typeWriter(wishes[wishIndex]);
+        }
+
+        let current = 1;
+        setInterval(() => {
+            document.getElementById(`img${current}`).classList.remove('active');
+            current = current === 1 ? 2 : 1;
+            document.getElementById(`img${current}`).classList.add('active');
+        }, 3000);
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    </script>
+</body>
+</html>
